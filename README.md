@@ -6,7 +6,7 @@
 
 > A local-first, browser-native studio for turning images into animated, cursor-reactive ASCII compositions.
 
-No image is ever uploaded. All rendering, processing, and export happens entirely inside your browser.
+No image is ever uploaded, except a screenshot that you attach to a bug report. All rendering, processing, and export happens entirely inside your browser.
 
 ---
 
