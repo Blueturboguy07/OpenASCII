@@ -73,3 +73,9 @@ button{cursor:pointer}button:disabled{cursor:not-allowed}h1,h2,h3{margin:0;text-
 .sidebar-head small,.live-dot,.modal header small,.export-options button>span,.preset-list button>span,.export-options small,.preset-list small,.about-stats b{font-size:10px}
 .field,.section-title,.button,.sidebar-meta span{letter-spacing:.055em}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Report a Bug: top right of the sidebar; in the top bar when the sidebar moves below. */
+.sidebar-brand{position:relative;padding-top:56px}
+.bug-wide{position:absolute;top:12px;right:16px;display:flex}
+.bug-narrow{display:none}
+:root:fullscreen .bug-slot{display:none}
+@media (max-width:800px){.bug-wide{display:none}.bug-narrow{display:flex}.sidebar-brand{padding-top:22px}.sidebar{grid-template-columns:minmax(0,1fr)}.scroll-panel{overflow-x:auto}[data-tip]:not(:hover)::after{display:none}}

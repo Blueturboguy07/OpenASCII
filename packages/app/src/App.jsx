@@ -7,6 +7,7 @@ import { exportHtml, exportPng, exportReact } from './exporters.js';
 import { resolveOutputRatio } from './aspect-ratio.js';
 import { buildEditorMetadata } from './editor-metadata.js';
 import { createGenerationContext } from './preset-generator.js';
+import BugButton from './BugButton.jsx';
 
 
 const COLOR_OPTIONS = [
@@ -56,7 +57,7 @@ function loadImageFile(file) {
 function Sidebar({onExport,onPresets}) {
   const {config,setConfig,randomizeStyle}=useEditor(); const update=(key)=>(value)=>setConfig({[key]:value}),metadata=buildEditorMetadata(config);
   return <aside className="sidebar">
-    <div className="sidebar-brand"><div className="wordmark"><span>OPEN</span><strong>ASCII</strong></div><p>ASCII EDITOR FOR ART, MOTION, INTERACTION, AND WEB EXPORTS</p><div className="brand-links"><a href="https://github.com/saswatsundar123/openascii" target="_blank" rel="noreferrer"><Github size={12}/> SOURCE</a><button onClick={onPresets}>PRESETS</button><button onClick={onExport}>EXPORT</button></div></div>
+    <div className="sidebar-brand"><BugButton className="bug-wide"/><div className="wordmark"><span>OPEN</span><strong>ASCII</strong></div><p>ASCII EDITOR FOR ART, MOTION, INTERACTION, AND WEB EXPORTS</p><div className="brand-links"><a href="https://github.com/saswatsundar123/openascii" target="_blank" rel="noreferrer"><Github size={12}/> SOURCE</a><button onClick={onPresets}>PRESETS</button><button onClick={onExport}>EXPORT</button></div></div>
     <div className="sidebar-head"><div><small>PROJECT / 001</small><strong>COMPOSITION</strong></div><span className="live-dot">LIVE</span></div>
     <div className="scroll-panel">
       <Section title="SOURCE" tag="IMAGE">
@@ -167,7 +168,7 @@ function App() {
   useEffect(()=>{const params=new URLSearchParams(location.search),style=params.get('style'),preset=params.get('preset'),system=params.get('system'),color=params.get('color'),line=params.get('line'),direction=params.get('lineDirection'),weight=params.get('lineWeight'),length=params.get('lineLength'),history=params.getAll('history');if(preset!==null){const current=useEditor.getState().config,context=createGenerationContext(current,history);useEditor.getState().applyPreset(createProceduralPreset(Number(preset),context));}if(system!==null&&PRESETS[Number(system)])useEditor.getState().applyPreset(PRESETS[Number(system)]);if(style)setConfig({artStyle:style});if(color)setConfig(colorPatch(color));if(line)setConfig({artStyle:'line',lineSystem:line});if(direction!==null)setConfig({lineDirection:Number(direction)});if(weight!==null)setConfig({primitiveThickness:Number(weight)});if(length!==null)setConfig({lineLength:Number(length)});},[setConfig]);
   if(benchmark)return <main className="benchmark-shell"><AsciiCanvas id="ascii-canvas" image={image} config={config} onStats={setStats} staticFrame={captureBenchmark} exposeEngine/>{!cleanBenchmark&&<output>{fps} FPS · {cells.toLocaleString()} CELLS</output>}</main>;
   return <div className="app-shell">
-    <header className="topbar"><nav><button className="theme-button" onClick={()=>setAbout(true)} aria-label="About OpenASCII" data-tip="About OpenASCII">◐</button></nav><div className="top-actions"><Button onClick={undo} disabled={!past.length} data-tip="Undo last change (Ctrl+Z)"><Undo2 size={13}/> UNDO</Button><Button onClick={handleSave} className={saved?'is-active':''} data-tip="Save settings to browser"><Save size={13}/> {saved?'SAVED':'SAVE'}</Button><Button onClick={toggleFullscreen} data-tip={fullscreen?'Exit fullscreen (F)':'Fullscreen (F)'}>{fullscreen?<Minimize2 size={13}/>:<Maximize2 size={13}/>} {fullscreen?'EXIT':'EXPAND'}</Button></div></header>
+    <header className="topbar"><nav><button className="theme-button" onClick={()=>setAbout(true)} aria-label="About OpenASCII" data-tip="About OpenASCII">◐</button></nav><div className="top-actions"><Button onClick={undo} disabled={!past.length} data-tip="Undo last change (Ctrl+Z)"><Undo2 size={13}/> UNDO</Button><Button onClick={handleSave} className={saved?'is-active':''} data-tip="Save settings to browser"><Save size={13}/> {saved?'SAVED':'SAVE'}</Button><Button onClick={toggleFullscreen} data-tip={fullscreen?'Exit fullscreen (F)':'Fullscreen (F)'}>{fullscreen?<Minimize2 size={13}/>:<Maximize2 size={13}/>} {fullscreen?'EXIT':'EXPAND'}</Button><BugButton className="bug-narrow"/></div></header>
     <main className="workspace">
       <section className="canvas-stage" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();loadImageFile(e.dataTransfer.files[0]);}}>
         <div className="canvas-grid fixed-ratio" style={{'--target-ratio':ratioNumber}}><AsciiCanvas id="ascii-canvas" image={image} config={config} onStats={setStats}/>{loading&&<div className="canvas-loading" aria-label="Loading image"><div className="canvas-spinner"/><span>PROCESSING</span></div>}<div className="corner c1"/><div className="corner c2"/><div className="corner c3"/><div className="corner c4"/><div className="canvas-label"><span>LIVE OUTPUT</span><b>{String(config.quality).padStart(3,'0')}</b></div></div>
@@ -175,7 +176,7 @@ function App() {
       </section>
       <Sidebar onExport={()=>setExportOpen(true)} onPresets={()=>setPresetsOpen(true)}/>
     </main>
-    {exportOpen&&<ExportModal onClose={()=>setExportOpen(false)}/>} {presetsOpen&&<PresetModal onClose={()=>setPresetsOpen(false)}/>} {about&&<Modal title="ABOUT OPENASCII" onClose={()=>setAbout(false)}><p className="about-copy">OpenASCII is an open-source, browser-native studio for turning images into animated, cursor-reactive ASCII compositions. Every pixel is processed locally. No server, no upload, no paywall.</p><div className="about-stats"><span>09<b>ART STYLES</b></span><span>05<b>MOTION FX</b></span><span>03<b>EXPORT TYPES</b></span></div></Modal>}
+    {exportOpen&&<ExportModal onClose={()=>setExportOpen(false)}/>} {presetsOpen&&<PresetModal onClose={()=>setPresetsOpen(false)}/>} {about&&<Modal title="ABOUT OPENASCII" onClose={()=>setAbout(false)}><p className="about-copy">OpenASCII is an open-source, browser-native studio for turning images into animated, cursor-reactive ASCII compositions. Every pixel is processed locally. No server, no upload except what you put into a bug report, no paywall.</p><div className="about-stats"><span>09<b>ART STYLES</b></span><span>05<b>MOTION FX</b></span><span>03<b>EXPORT TYPES</b></span></div></Modal>}
   </div>;
 }
 
